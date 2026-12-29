@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "DayTrace Activity Tracker",
+  "version": "0.1.0",
+  "description": "Automatically track active browser tabs and sync sessions with DayTrace.",
+  "permissions": ["tabs", "storage", "alarms"],
+  "host_permissions": ["http://localhost:5000/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["tracker.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "DayTrace"
+  }
+}
